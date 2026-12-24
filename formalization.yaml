@@ -1,0 +1,75 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Infinite global fields and the generalized Brauer--Siegel theorem: GRH Theorem 3.1 (GRH Basic Inequality) and GRH Theorem 7.2 (GRH Generalized Brauer-Siegel Theorem), unconditional",
+    "description": "For an asymptotically exact family of number fields, meaning that the numbers of real places, complex places and primes of each norm q, divided by the genus g = log sqrt|d|, have limits phi_R, phi_C and phi_q, two results of Tsfasman and Vladut are proved. The Basic Inequality says that the sum over q of phi_q log q/(sqrt q - 1), plus phi_R (log sqrt(8 pi) + pi/4 + gamma/2) + phi_C (log 8 pi + gamma), is at most 1. The generalized Brauer-Siegel theorem says that log(hR)/g tends to 1 + sum phi_q log(q/(q-1)) - phi_R log 2 - phi_C log 2 pi, and that log(kappa)/g tends to sum phi_q log(q/(q-1)), where kappa is the residue of the Dedekind zeta function at 1. The paper assumed GRH for both; this proof has no such hypothesis, because it uses an existing Lean proof of the extended Riemann hypothesis for Dedekind zeta functions. The conditional argument is ported from ToukoUrsin/brauer-siegel.",
+    "authors": [
+      "Joe Salamy"
+    ],
+    "license": "Apache-2.0",
+    "responsible_maintainers": [
+      "Joe Salamy"
+    ]
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT"
+    ],
+    "msc2020": [
+      "11R42",
+      "11R29",
+      "11M26"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Infinite global fields and the generalized Brauer--Siegel theorem",
+      "type": "paper",
+      "relationship": "adapts",
+      "note": "GRH Theorem 3.1 (GRH Basic Inequality) and GRH Theorem 7.2 (GRH Generalized Brauer-Siegel Theorem). The source assumes the hypothesis; this statement does not.",
+      "author_endorsement": "not-contacted",
+      "location": "https://arxiv.org/abs/math/0205129"
+    }
+  ],
+  "related_formalizations": [
+    {
+      "id": "https://github.com/ToukoUrsin/brauer-siegel/tree/1fd7834615742c599d576a130afccbb8d48c291d",
+      "relationship": "adapts",
+      "note": "Port of its conditional proof. The conditional library (BrauerSiegel/, CMClassNumber/, Odlyzko/; Touko Ursin, Apache-2.0) is vendored, together with 63 files of AxiomMath/DedekindZetaZeroFree at commit 15f9d0d31f2336fbc38f8c111e8d3b46e337bfe4 (Apache-2.0). The source repository's NOTICE says that part of BrauerSiegel/Upstream.lean is copied from AxiomMath/erh-totally-real at commit c578e9b1b80b7d649bde82eb8f0ff02d176ae301, and that repository's own notice credits Anthropic's GRH proof, a rewriting of Levent Alpoge's. Compared with those commits, ignoring module headers and imports, all 63 DedekindZetaZeroFree files and 52 of the 59 files from brauer-siegel are identical. Changes: the two GRH axioms in Upstream.lean were removed; the GRH hypothesis was dropped from the theorems in BrauerSiegel/Main.lean; a section on the complex logarithmic derivative series was added to Odlyzko/NumberField/ZetaLogDeriv.lean; the other changes only move one definition and remove #print axioms commands and section headers. The file CMClassNumber/ERH.lean is new: it derives the GRH statement needed from the ERH proof in the markprizmic1-source/artin-lean dependency, the Euler product and the 3-4-1 argument on the line Re s = 1. Some comments kept from the source, and its NOTICE, still call GRH an axiom; that describes the source repository, not this proof."
+    },
+    {
+      "id": "https://github.com/markprizmic1-source/artin-lean",
+      "relationship": "builds-on",
+      "note": "OpenAI's Lean proof of the extended Riemann hypothesis, ported to Mathlib v4.36.0; it discharges the hypothesis."
+    }
+  ],
+  "status": {
+    "scope": "GRH Theorem 3.1 (GRH Basic Inequality) and GRH Theorem 7.2 (GRH Generalized Brauer-Siegel Theorem)",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": []
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "autonomous",
+        "models": [
+          "opencode-go/deepseek-v4.1-flash:high"
+        ],
+        "framework": "omp agent swarm",
+        "tool_setup": "AI agents chose the theorem, wrote or ported the Lean code and compared the statement with the paper."
+      }
+    ],
+    "notes": "No human reviewed the Lean code or the statement before submission."
+  },
+  "fidelity": {
+    "divergences": "Nothing in the two theorems is weakened. Differences of form: (1) The paper requires the fields of a family to be pairwise non-isomorphic, from which the genus tends to infinity; the claim instead assumes directly that the genus tends to infinity, which is slightly more general, and does not require every genus to be positive. (2) Sums run over all natural numbers q rather than prime powers; phi_q is 0 when q is not a prime power, including q = 0 and q = 1, so the sums are the same. (3) Convergence of both series is stated explicitly. (4) The weight log sqrt(8 pi) is written as log(2 sqrt(2 pi)), which is equal. (5) The residue is Mathlib's dedekindZeta_residue, defined by the class number formula, which Mathlib proves to be the residue at 1. Only these two theorems, both about number fields, are claimed: the paper's function field results, its other GRH theorems and its unconditional Theorems 7.1 and 7.3 are not."
+  },
+  "review": {
+    "status": "agent-reviewed",
+    "reviewers": [
+      "an AI agent"
+    ],
+    "notes": "An AI agent compared Claim.lean with the paper; Lean's comparator accepted the proof."
+  }
+}

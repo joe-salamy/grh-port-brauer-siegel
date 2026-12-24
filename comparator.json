@@ -1,0 +1,18 @@
+{
+ "challenge_module": "Claim",
+ "solution_module": "ClaimProof",
+ "theorem_names": [
+  "BrauerSiegel.basicInequality_of_zetaGRH",
+  "BrauerSiegel.brauerSiegel_of_zetaGRH",
+  "BrauerSiegel.IsAsymptoticallyExact.complex",
+  "BrauerSiegel.IsAsymptoticallyExact.genus_tendsto",
+  "BrauerSiegel.IsAsymptoticallyExact.prime",
+  "BrauerSiegel.IsAsymptoticallyExact.real"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ]
+}
